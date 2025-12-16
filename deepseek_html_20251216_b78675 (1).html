@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бонусные предложения от партнеров + QR-код</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Подключаем библиотеку для QR-кода -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .offer-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .offer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 28px;
+            color: white;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .card-subtitle {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+        }
+        
+        .card-description {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .card-details {
+            list-style-type: none;
+            margin-bottom: 25px;
+        }
+        
+        .card-details li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-details li:last-child {
+            border-bottom: none;
+        }
+        
+        .card-details li i {
+            margin-right: 10px;
+            color: #4b6cb7;
+        }
+        
+        .card-actions {
+            padding: 20px 25px;
+            background-color: #f9f9f9;
+            border-top: 1px solid #eee;
+        }
+        
+        .code-box {
+            background-color: #f0f4ff;
+            border: 2px dashed #4b6cb7;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .code {
+            font-family: monospace;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #182848;
+            letter-spacing: 1px;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(to right, #3a5ca9, #0d1c3a);
+            transform: scale(1.02);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        /* Стили для QR-кода */
+        .qr-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        
+        .qr-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        .qr-code-box {
+            padding: 20px;
+            border: 2px solid #4b6cb7;
+            border-radius: 10px;
+            background: white;
+        }
+        
+        #qrcode {
+            width: 200px;
+            height: 200px;
+        }
+        
+        .qr-instructions {
+            max-width: 400px;
+            text-align: left;
+        }
+        
+        .qr-instructions h3 {
+            color: #182848;
+            margin-bottom: 15px;
+        }
+        
+        .qr-instructions ol {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .qr-instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .warning {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        
+        .warning h3 {
+            color: #ff9800;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .warning h3 i {
+            margin-right: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            color: #666;
+            border-top: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .offer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .card-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .qr-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎁 Бонусные предложения + QR-код</h1>
+            <p>Заработайте на регистрациях в популярных сервисах. Отсканируйте QR-код для доступа с телефона!</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- Секция с QR-кодом -->
+        <div class="qr-section">
+            <h2><i class="fas fa-qrcode"></i> QR-код для быстрого доступа</h2>
+            <div class="qr-container">
+                <div class="qr-code-box">
+                    <div id="qrcode"></div>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Отсканируйте код</p>
+                </div>
+                <div class="qr-instructions">
+                    <h3>Как использовать QR-код:</h3>
+                    <ol>
+                        <li>Откройте камеру на телефоне</li>
+                        <li>Наведите на QR-код</li>
+                        <li>Нажмите на появившуюся ссылку</li>
+                        <li>Сохраните сайт в закладки</li>
+                    </ol>
+                    <button id="downloadQR" class="btn" style="width: auto; padding: 10px 20px;">
+                        <i class="fas fa-download"></i> Скачать QR-код
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="offer-grid">
+            <!-- Предложение WB -->
+            <div class="offer-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #FF6B6B, #FF8E53);">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div>
+                        <h2 class="card-title">WB Курьер</h2>
+                        <p class="card-subtitle">Бонус 3000₽ при регистрации</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p class="card-description">Станьте курьером Wildberries и получите бонус 3000₽ после выполнения первых заказов.</p>
+                    <ul class="card-details">
+                        <li><i class="fas fa-check-circle"></i> Бонус 3000₽ новым курьерам</li>
+                        <li><i class="fas fa-check-circle"></i> Гибкий график работы</li>
+                        <li><i class="fas fa-check-circle"></i> Выплаты ежедневно</li>
+                        <li><i class="fas fa-check-circle"></i> Работа в своем городе</li>
+                    </ul>
+                </div>
+                <div class="card-actions">
+                    <div class="code-box">
+                        <p>Используйте код при регистрации:</p>
+                        <div class="code">fcpUyd</div>
+                    </div>
+                    <a href="https://wb.ru" class="btn"><i class="fas fa-external-link-alt"></i> Перейти к регистрации</a>
+                </div>
+            </div>
+            
+            <!-- Предложение Альфа-Банк -->
+            <div class="offer-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #EF3B36, #FF7E5F);">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div>
+                        <h2 class="card-title">Альфа-Банк</h2>
+                        <p class="card-subtitle">500₽ + 500₽ кэшбэка</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p class="card-description">Откройте карту Альфа-Банка и получите 500₽ на счет + 500₽ кэшбэка за первые покупки.</p>
+                    <ul class="card-details">
+                        <li><i class="fas fa-check-circle"></i> 500₽ сразу на счет</li>
+                        <li><i class="fas fa-check-circle"></i> Дополнительно 500₽ кэшбэка</li>
+                        <li><i class="fas fa-check-circle"></i> Бесплатное обслуживание</li>
+                        <li><i class="fas fa-check-circle"></i> До 10% на остаток по счету</li>
+                    </ul>
+                </div>
+                <div class="card-actions">
+                    <a href="https://alfa.me/_uG1Gj" class="btn"><i class="fas fa-external-link-alt"></i> Получить 500₽ + 500₽ кэшбэка</a>
+                </div>
+            </div>
+            
+            <!-- Предложение Ozon Bank -->
+            <div class="offer-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #005BFF, #00D4FF);">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div>
+                        <h2 class="card-title">Ozon Bank</h2>
+                        <p class="card-subtitle">500₽ новым клиентам</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p class="card-description">Оформите карту Ozon Bank и получите 500₽ на счет сразу после активации.</p>
+                    <ul class="card-details">
+                        <li><i class="fas fa-check-circle"></i> 500₽ за открытие карты</li>
+                        <li><i class="fas fa-check-circle"></i> Кэшбэк до 10% на Ozon</li>
+                        <li><i class="fas fa-check-circle"></i> До 7% на остаток</li>
+                        <li><i class="fas fa-check-circle"></i> Бесплатное снятие наличных</li>
+                    </ul>
+                </div>
+                <div class="card-actions">
+                    <a href="https://ozon.ru/fintech/promo/ref/2GI4XDSIR" class="btn"><i class="fas fa-external-link-alt"></i> Получить 500₽ на счет</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="warning">
+            <h3><i class="fas fa-exclamation-triangle"></i> Важная информация о QR-коде</h3>
+            <p>Этот QR-код ведет на локальный файл на вашем компьютере. Он будет работать только если:</p>
+            <ul>
+                <li>Файл находится по тому же пути: <code>D:/Users/Downloads/deepseek_html_20251216_e30b2b.html</code></li>
+                <li>Вы используете телефон в той же сети, что и компьютер (для доступа к локальному файлу нужно настроить общий доступ)</li>
+                <li>Лучше загрузите сайт в интернет (см. инструкцию ниже)</li>
+            </ul>
+        </div>
+        
+        <div class="qr-section">
+            <h3><i class="fas fa-cloud-upload-alt"></i> Как выложить сайт в интернет?</h3>
+            <p>Чтобы QR-код работал у всех, нужно загрузить сайт онлайн:</p>
+            <div class="qr-instructions">
+                <ol>
+                    <li>Сохраните этот файл как <strong>index.html</strong></li>
+                    <li>Зарегистрируйтесь на <a href="https://github.com" target="_blank">GitHub.com</a></li>
+                    <li>Создайте репозиторий и загрузите файл</li>
+                    <li>Включите GitHub Pages в настройках</li>
+                    <li>Или используйте <a href="https://netlify.com" target="_blank">Netlify Drop</a> (перетащите файл)</li>
+                </ol>
+                <p>После этого обновите QR-код новой ссылкой!</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 Бонусные предложения от партнеров. QR-код создан автоматически.</p>
+            <p>Сканируйте код для быстрого доступа с мобильных устройств.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Генерация QR-кода при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Получаем текущий URL страницы
+            const currentUrl = window.location.href;
+            
+            // Генерируем QR-код
+            QRCode.toCanvas(document.getElementById('qrcode'), currentUrl, {
+                width: 200,
+                height: 200,
+                margin: 1,
+                color: {
+                    dark: '#182848',
+                    light: '#FFFFFF'
+                }
+            }, function(error) {
+                if (error) {
+                    console.error('Ошибка при создании QR-кода:', error);
+                    document.getElementById('qrcode').innerHTML = 
+                        '<p style="color:red;">Не удалось создать QR-код. Ссылка: ' + currentUrl + '</p>';
+                }
+            });
+            
+            // Кнопка для скачивания QR-кода
+            document.getElementById('downloadQR').addEventListener('click', function() {
+                const canvas = document.querySelector('#qrcode canvas');
+                if (canvas) {
+                    const link = document.createElement('a');
+                    link.download = 'bonus-site-qr.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                } else {
+                    alert('QR-код еще не создан. Попробуйте через секунду.');
+                }
+            });
+            
+            // Копирование реферального кода
+            const codeElement = document.querySelector('.code');
+            if (codeElement) {
+                codeElement.addEventListener('click', function() {
+                    const codeText = this.textContent;
+                    navigator.clipboard.writeText(codeText).then(() => {
+                        const originalText = this.textContent;
+                        this.textContent = 'Код скопирован!';
+                        this.style.color = '#4CAF50';
+                        
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                            this.style.color = '#182848';
+                        }, 2000);
+                    });
+                });
+                codeElement.style.cursor = 'pointer';
+                codeElement.title = 'Нажмите, чтобы скопировать код';
+            }
+        });
+    </script>
+</body>
+</html>
